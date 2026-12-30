@@ -251,6 +251,30 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .rolesel { width: auto; min-height: 36px; padding: 4px 10px; font-size: 13px; font-weight: 700; border-radius: 10px; }
 #toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: #fff; padding: 11px 20px; border-radius: 14px; font-weight: 600; font-size: 14px; z-index: 40; max-width: calc(100vw - 32px); box-shadow: var(--shadow-lg); }
 
+
+/* illustrations: white backgrounds blend into any light surface */
+.hero-art, .band-art, .si-art, .pt-art, .done-art, .nos-art, .reason-art, .ch, .step .ic img { mix-blend-mode: multiply; height: auto; }
+.hero-art { display: block; width: clamp(150px, 22vw, 230px); margin-top: 18px; margin-left: -6px; }
+.step .ic.art { width: 84px; height: 84px; background: none; border: 0; border-radius: 0; margin-bottom: -4px; }
+.step .ic.art img { width: 84px; height: 84px; }
+.choices label .ch { width: 34px; height: 34px; flex: none; }
+#reason-wrap:not([hidden]) { display: flex; gap: 12px; align-items: flex-end; }
+#reason-wrap .rw-in { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.reason-art { width: 64px; flex: none; }
+.hint.nos:not([hidden]) { display: flex; align-items: center; gap: 12px; }
+.nos-art { width: 56px; flex: none; }
+.done .done-art { width: 150px; height: 150px; }
+.band .band-l { display: flex; align-items: center; gap: 22px; min-width: 0; flex: 1 1 420px; }
+.band .band-l > div { min-width: 0; }
+@media (max-width: 640px) { .band .band-l { flex-wrap: wrap; } .band-art { width: 84px; } }
+.band-art { width: 110px; flex: none; border-radius: 20px; background: #fff; mix-blend-mode: normal; padding: 4px; }
+.si-side { display: grid; gap: 14px; justify-items: center; }
+.si-side .si-card { width: 100%; }
+.si-art { width: 150px; margin-bottom: -6px; }
+.page-title .pt-art { width: 64px; height: 64px; flex: none; align-self: center; }
+.page-title { align-items: center; }
+.page-title .pt-t { flex: 1 1 240px; min-width: 0; }
+@media (max-width: 960px) { .hero-art { width: 140px; margin-top: 10px; } }
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; padding-block: 36px 32px; }
   .hero-card { order: 2; }
@@ -317,6 +341,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
           <span class="fchip"><svg class="ico"><use href="#i-phone"/></svg>Phone, iPad or laptop</span>
           <span class="fchip"><svg class="ico"><use href="#i-sheet"/></svg>Saved to the school record</span>
         </div>
+        <img class="hero-art" src="images/staff-check-in.webp" alt="" width="240" height="240" decoding="async">
       </div>
 
       <div class="card hero-card">
@@ -329,7 +354,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
             <label for="ci-session">Session <span class="req" aria-hidden="true">*</span></label>
             <select id="ci-session" required><option value="">Loading sessions…</option></select>
           </div>
-          <div id="ci-nosess" class="hint" hidden>No sessions are open for check-in right now. Ask the administrator to add one.</div>
+          <div id="ci-nosess" class="hint nos" hidden><img class="nos-art" src="images/session.webp" alt="" width="56" height="56" decoding="async"><span>No sessions are open for check-in right now. Ask the administrator to add one.</span></div>
           <div>
             <label for="ci-name">Name of staff <span class="req" aria-hidden="true">*</span></label>
             <select id="ci-name" required><option value="">Loading names…</option></select>
@@ -337,13 +362,16 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
           <fieldset>
             <legend>Are you present? <span class="req" aria-hidden="true">*</span></legend>
             <div class="choices">
-              <input type="radio" name="status" id="st-present" value="present"><label class="p" for="st-present"><i>✓</i>Present</label>
-              <input type="radio" name="status" id="st-absent" value="absent"><label class="a" for="st-absent"><i>✕</i>Absent</label>
+              <input type="radio" name="status" id="st-present" value="present"><label class="p" for="st-present"><img class="ch" src="images/present.webp" alt="" width="34" height="34" decoding="async">Present</label>
+              <input type="radio" name="status" id="st-absent" value="absent"><label class="a" for="st-absent"><img class="ch" src="images/absent.webp" alt="" width="34" height="34" decoding="async">Absent</label>
             </div>
           </fieldset>
           <div id="reason-wrap" hidden>
-            <label for="ci-reason">Reason for absence <span class="req" aria-hidden="true">*</span></label>
-            <input type="text" id="ci-reason" maxlength="200" autocomplete="off" placeholder="e.g. Medical leave, course, official duty">
+            <img class="reason-art" src="images/absence-reason.webp" alt="" width="64" height="64" decoding="async">
+            <div class="rw-in">
+              <label for="ci-reason">Reason for absence <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="ci-reason" maxlength="200" autocomplete="off" placeholder="e.g. Medical leave, course, official duty">
+            </div>
           </div>
           <div>
             <label for="ci-comment">Other comments / Other attendee</label>
@@ -354,7 +382,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
           <button type="submit" id="ci-submit" class="btn lg">Submit attendance</button>
         </form>
         <div id="ci-done" class="done" hidden>
-          <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#e3f6ec"/><circle cx="42" cy="42" r="30" fill="#137a4f"/><path d="M28 43l9 9 19-21" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <img class="done-art" src="images/attendance-saved.webp" alt="" width="150" height="150" decoding="async">
           <h2 id="done-h">Recorded</h2>
           <p id="done-p"></p>
           <button type="button" id="ci-again" class="btn ghost">Submit another response</button>
@@ -365,16 +393,17 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
     <div class="in steps" id="how">
       <div class="sec-head"><span class="eyebrow" style="justify-self:start"><i></i>How it works</span><h2>Three taps and <em>you are done.</em></h2></div>
       <div class="step-grid">
-        <div class="step"><span class="ic"><svg class="ico"><use href="#i-calendar"/></svg></span><small>Step 1</small><h3>Choose the session</h3><p>Open sessions are listed by date. Once a session is concluded it closes to new check-ins.</p></div>
-        <div class="step"><span class="ic"><svg class="ico"><use href="#i-users"/></svg></span><small>Step 2</small><h3>Find your name</h3><p>When a session is for one group, only that group's names appear in the list.</p></div>
-        <div class="step"><span class="ic"><svg class="ico"><use href="#i-checkc"/></svg></span><small>Step 3</small><h3>Say if you are in</h3><p>Mark Present or Absent. An absence needs a short reason. Submit again to change your answer while the session is open.</p></div>
+        <div class="step"><span class="ic art"><img class="" src="images/session.webp" alt="" width="84" height="84" decoding="async"></span><small>Step 1</small><h3>Choose the session</h3><p>Open sessions are listed by date. Once a session is concluded it closes to new check-ins.</p></div>
+        <div class="step"><span class="ic art"><img class="" src="images/find-name.webp" alt="" width="84" height="84" decoding="async"></span><small>Step 2</small><h3>Find your name</h3><p>When a session is for one group, only that group's names appear in the list.</p></div>
+        <div class="step"><span class="ic art"><img class="" src="images/present.webp" alt="" width="84" height="84" decoding="async"></span><small>Step 3</small><h3>Say if you are in</h3><p>Mark Present or Absent. An absence needs a short reason. Submit again to change your answer while the session is open.</p></div>
       </div>
     </div>
 
     <div class="in" id="band-wrap"><div class="band">
-      <div>
-        <h2>Running the session? <em>Sign in</em> with your MOE account.</h2>
-        <p>See who is in and who has not responded, add sessions, conclude them and follow the trend over time.</p>
+      <div class="band-l">
+        <img class="band-art" src="images/admin-sign-in.webp" alt="" width="110" height="110" decoding="async">
+        <div><h2>Running the session? <em>Sign in</em> with your MOE account.</h2>
+        <p>See who is in and who has not responded, add sessions, conclude them and follow the trend over time.</p></div>
       </div>
       <a class="btn lg" id="band-signin" href="#"><svg class="ico"><use href="#i-lock"/></svg>Sign in with MOE account</a>
     </div></div>
